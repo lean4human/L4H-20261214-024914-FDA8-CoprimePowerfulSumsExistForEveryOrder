@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-024914-FDA8-CoprimePowerfulSumsExistForEveryOrder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "efb2643bb57f6e3925e72bb825cb42e763973042b22b535d11014f99990215ff",
+      "source": {
+        "revision": "5589f6acdbf33890498895502dc2955e0b9df017",
+        "path": "README.md",
+        "sha256": "2876b2a200922d2553a85ab1213e2ea4b2eb181ccb5f9f42be86262323fabd1d",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 33, the generalization in the paragraph beginning “Again on flimsy probabilistic grounds”, as phrased in the first question of Erdős Problems entry 939.",
+        "prior_credit": "Paul Erdős posed the original problem. The Formal Conjectures authors supplied the finite-set formulation of the existence question as stated in Erdős Problems entry 939."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $r\\ge 4$, does there exist a set of exactly $r-2$ distinct positive $r$-powerful integers whose greatest common divisor is $1$ and whose sum is also $r$-powerful?",
+          "title": "Existence of sums of coprime powerful numbers (Erdős Problem 939)",
+          "value": "The formal statement fixes the number and positivity of the summands, their common greatest divisor, and the requirement at each order. A proof establishes existence at every order. A disproof establishes that at least one order admits no example."
+        },
+        "zh": {
+          "statement": "对每个满足 $r\\ge 4$ 的整数 $r$，是否都存在恰好 $r-2$ 个互不相同的正整数，使它们都是 $r$-强幂数、全体的最大公因数为 $1$，且它们的和也是 $r$-强幂数？",
+          "title": "互素强幂数和的存在性（Erdős 第 939 题）",
+          "value": "形式化明确了加数的数量、正性、全体的最大公因数，以及逐个阶数的存在要求。证明需确立每个阶数都有实例，否证需确立至少一个阶数没有实例。"
+        }
+      }
+    }
+  }
 }
