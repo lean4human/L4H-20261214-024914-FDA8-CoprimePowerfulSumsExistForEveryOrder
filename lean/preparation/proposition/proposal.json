@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $r\\ge 4$,",
+      "id": "orders",
+      "lean_fragment": "∀ r : ℕ, 4 ≤ r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否都存在恰好 $r-2$ 个互不相同的正整数",
+      "id": "witness-size",
+      "lean_fragment": "∃ S : Finset ℕ,\n    S.card = r - 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "distinct positive $r$-powerful integers",
+      "id": "positive-summands",
+      "lean_fragment": "(∀ a ∈ S, 0 < a ∧ powerful a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "全体的最大公因数为 $1$",
+      "id": "collective-gcd",
+      "lean_fragment": "(∀ d : ℕ, (∀ a ∈ S, d ∣ a) → d = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose sum is also $r$-powerful?",
+      "id": "powerful-sum",
+      "lean_fragment": "powerful (S.sum id)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "若正整数 $n$ 的每个素因子 $p$ 都满足 $p^r\\mid n$，则称 $n$ 为 $r$-强幂数。",
+      "id": "prime-power-definition",
+      "lean_fragment": "let powerful : ℕ → Prop := fun n =>\n    ∀ p : ℕ, Nat.Prime p → p ∣ n → p ^ r ∣ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In particular, $1$ is $r$-powerful.",
+      "id": "unit",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p → p ∣ n → p ^ r ∣ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c9bfab50d06b71e876928788153c7ef8d6572eff",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition gives a single precise existence question across all orders from four onward. A proof supplies a set at every order. A disproof gives an order for which no such set exists. The cited constructions leave order four unresolved.",
+      "credit": "Paul Erdős posed the original problem. Erdős Problems entry 939 states the existence question, and the Formal Conjectures authors give its finite set formulation. Stijn Cambie supplied examples including order five. A construction prompted by Liam Price and produced by GPT 5.5 Pro covers orders six and higher.",
+      "motivation": "Erdős expected it to be rare for a sum to preserve the strong prime exponent condition. His question fixes the number of summands at two fewer than the order and requires their greatest common divisor to be one.",
+      "statement": "For every integer $r\\ge 4$, does there exist a set of exactly $r-2$ distinct positive $r$-powerful integers whose greatest common divisor is $1$ and whose sum is also $r$-powerful?",
+      "title": "Existence of sums of coprime powerful numbers (Erdős Problem 939)"
+    },
+    "zh": {
+      "contribution": "冻结命题明确了逐阶存在性、加数的数目与互异性，并规定全体最大公因数为一。证明要覆盖从四阶开始的每个阶数。否证要找出一个无解的阶数。所引构造尚未回答四阶。",
+      "credit": "Paul Erdős 提出原问题。Erdős Problems 第 939 条给出存在性问法，Formal Conjectures 作者采用有限集表述。Stijn Cambie 给出五阶等实例。Liam Price 提示 GPT 5.5 Pro 得到覆盖六阶及更高阶数的构造。",
+      "motivation": "强幂数的条件要求每个素因子达到指定的指数。Erdős 研究加法何时能保留这个条件，并把加数个数定为阶数减二。",
+      "statement": "对每个满足 $r\\ge 4$ 的整数 $r$，是否都存在恰好 $r-2$ 个互不相同的正整数，使它们都是 $r$-强幂数、全体的最大公因数为 $1$，且它们的和也是 $r$-强幂数？",
+      "title": "互素强幂数和的存在性（Erdős 第 939 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-024914-FDA8-CoprimePowerfulSumsExistForEveryOrder",
+  "review_scope": {
+    "boundary_cases": "四阶恰需两个加数，五阶恰需三个。零被逐元素正性排除，一的强幂性由空素因子集推出。允许重复也不会为四阶增加解，因为重复的互素对只能是一加一，而二非四阶强幂。",
+    "correspondence": {
+      "conclusion": "每个合格阶数存在一个满足全部条件的有限集，其和仍是该阶强幂数。否证需确立某个合格阶数的全部候选均失败。",
+      "correspondence": "将固定主声明集合非空展开为存在有限集，再展开强幂谓词与共同整除条件，便得到冻结目标的外层量词和四项合取。两种语言的题面给出相同的自然语言条件。",
+      "definitions": "印本第 31 页指定正整数的所有素因子指数至少为给定阶数。双语题面与 Lean 局部谓词均使用素数幂整除的等价表示。",
+      "hypotheses": "阶数至少为四。见证为恰好阶数减二个互异正整数，逐项强幂且全体最大公因数为一。互异采用固定 Formal Conjectures 第 50 至 55 行的集合约定。",
+      "reviewer": "site-review-mSBXBHR_vTMQd3YpgnnBgNE1DxNN2BujmL4Oijg6ht0",
+      "scope": "准入对象是索引首问的逐阶存在性。印本对每阶无解的推测由任一阶的实例否证。有限性、三阶无穷多三元组及相邻的 Euler 幂和问题保有各自的范围。",
+      "source_statement": "Paul Erdős 的 1976 年印本第 33 页给出四阶及一般阶数的无解或至多有限预期。Erdős Problems 第 939 条将同一段拆成带阶数下界的存在性问、有限性问和三阶问。本题在题面来源说明中明确采用索引首问。"
+    },
+    "dependencies": "冻结目标只导入 Mathlib，并展开所用强幂性和全体公因数条件。固定上游源码用作命题对照。本次查验覆盖冻结字节、文本对应和双语公式，本地未执行 Lean 或 Lake，题仓正式 CI 与本站回执负责后续验收。",
+    "domains": "整数阶数加下界四与 Lean 自然数加同一下界等价。有限集元素是正自然数，素数候选和公因数候选为自然数，集合和为正。",
+    "nonvacuity": "至少两个正加数消除了空集、零填充和单元素的平凡见证。Cambie 的五阶例展示了可满足的一阶，四阶的有无解仍决定当前全称目标。",
+    "preparer": "site-publication-c9bfab50d06b71e876928788153c7ef8d6572eff",
+    "reviewer": "site-review-mSBXBHR_vTMQd3YpgnnBgNE1DxNN2BujmL4Oijg6ht0",
+    "source_sha256": "c01db992231fa22c73d7b7a0a44653e03e9cd8992864b8766b7b211b76b735e8",
+    "target_digest": "efb2643bb57f6e3925e72bb825cb42e763973042b22b535d11014f99990215ff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 33, the generalization in the paragraph beginning “Again on flimsy probabilistic grounds”, as phrased in the first question of Erdős Problems entry 939.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the original problem. The Formal Conjectures authors supplied the finite-set formulation of the existence question as stated in Erdős Problems entry 939.",
+    "revision": "c9bfab50d06b71e876928788153c7ef8d6572eff",
+    "sha256": "c01db992231fa22c73d7b7a0a44653e03e9cd8992864b8766b7b211b76b735e8"
+  },
+  "source_digest": "c01db992231fa22c73d7b7a0a44653e03e9cd8992864b8766b7b211b76b735e8",
+  "sources": {
+    "README.md": {
+      "sha256": "c01db992231fa22c73d7b7a0a44653e03e9cd8992864b8766b7b211b76b735e8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ r : ℕ, 4 ≤ r →\n  let powerful : ℕ → Prop := fun n =>\n    ∀ p : ℕ, Nat.Prime p → p ∣ n → p ^ r ∣ n\n  ∃ S : Finset ℕ,\n    S.card = r - 2 ∧\n    (∀ d : ℕ, (∀ a ∈ S, d ∣ a) → d = 1) ∧\n    powerful (S.sum id) ∧\n    (∀ a ∈ S, 0 < a ∧ powerful a)\n)\n",
+    "state": "preparing",
+    "target_digest": "efb2643bb57f6e3925e72bb825cb42e763973042b22b535d11014f99990215ff"
+  },
+  "target_id": "proposition"
+}

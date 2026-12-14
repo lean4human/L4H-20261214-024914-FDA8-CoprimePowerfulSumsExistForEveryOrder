@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "阶数三有独立的三元组问题。阶数四进入该命题并需要两个加数，恰是印本该处着重提出的情形。",
+      "clause": "orders",
+      "conclusion": "目标要求对每个合格阶数都找到一组见证。要否证目标，经典逻辑下可证明存在一个合格阶数无见证。",
+      "definitions": "两种题面把阶数写作整数。满足下界四的整数与满足同一下界的自然数一一对应。",
+      "dependencies": "冻结目标使用 Mathlib 的自然数序关系和蕴含。与固定上游第 61 行的逐阶量词逐项相符。",
+      "hypotheses": "箭头把四作为可取的最小阶数。低于四的自然数前件为假，整数域里的负数也都低于四。",
+      "nonvacuity": "阶数四使下界前件成立并产生实质数学义务，逻辑上的自然数限制没有把该义务排除掉。",
+      "quantifiers": "外层对每个满足下界的阶数作全称量化，后续存在量词在它的辖域内，因此见证可随阶数改变。",
+      "scope_and_credit": "Erdős Problems 第 939 条首问给出下界四。Erdős 印本的负向猜测与这个逐阶存在读法各有自己的全称量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "阶数四要求两项，阶数五要求三项。八阶使用五项的例子单独不能满足八阶所需的六项。",
+      "clause": "witness-size",
+      "conclusion": "基数等式要求正好使用阶数减二个加数。每个元素在集合求和中出现一次。",
+      "definitions": "Finset 以无序且互异的元素表示加数，S.card 计算加数个数。英文 a set of exactly 与中文恰好同义。",
+      "dependencies": "有限集基数与自然数减法足以表达这一条。固定上游第 50 至 55 行明载互异约定与基数等式。",
+      "hypotheses": "外层下界保证自然数减法等于通常的整数差。有限集的逐元素正性作为同一见证的另一合取项列出。",
+      "nonvacuity": "下界保证所求集合至少含两个元素，空集和单元素集均无法通过基数等式。",
+      "quantifiers": "每个合格阶数分别存在一个有限集，基数等式及后续三个合取条件约束的是同一个有限集。",
+      "scope_and_credit": "印本与索引都给出阶数减二的项数。印本及索引未明定可否重复，互异约定来自固定上游的集合表述。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零满足局部整除式，因为任意素数幂都整除零。逐项正性将零排除，正整数一仍可按定义参加。",
+      "clause": "positive-summands",
+      "conclusion": "中英题面都要求所选正整数全部为强幂数。用零填补项数会违反逐元素条件。",
+      "definitions": "自然数中零小于元素恰好刻画正整数。互异由外层有限集类型保证，powerful 使用当前阶数。",
+      "dependencies": "用 Mathlib 的自然数序关系和 Finset 成员关系直接表达。固定上游第 43 至 55 行给出同样的正性边界。",
+      "hypotheses": "每个加数都在同一有限集中，局部判定式与同一个阶数绑定，无法为各加数另选指数。",
+      "nonvacuity": "基数至少为二，逐元素条件会作用到实际加数。加数全为正也保证总和为正。",
+      "quantifiers": "在阶数和集合选定后遍历集合的每个元素。逐项要求正性及同一阶数的强幂性。",
+      "scope_and_credit": "印本第 31 页按正整数的素因子指数讨论强幂数。固定上游把正性写入见证条件，排除了自然数表示额外带入的零。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "阶数四只有两个加数，全体互素此时就是两数互素。阶数五的已核实例前两项都为偶数，但三项的最大公因数为一。",
+      "clause": "collective-gcd",
+      "conclusion": "题面所说的全体互素得到保留。任一整除全体加数的数也整除其和，是否把和纳入全体不改变最大公因数。",
+      "definitions": "一整除每个加数，且全体最大公因数自身是公因数。所有公因数都等于一，与全体最大公因数为一等价。",
+      "dependencies": "展开共同整除关系即可验证与固定上游 Finset.Coprime 条件的数学对应，不依赖任何解答定理。",
+      "hypotheses": "见证非空且元素全为正，所以零不能成为全体公因数。多个加数时允许某些加数共享因子。",
+      "nonvacuity": "候选一永远满足整除前件。若所有加数共享任何素因子，该素因子也满足前件并违反结论。",
+      "quantifiers": "对每个自然数候选因数检查它是否整除同一集合的每个加数。只有此前件成立时才要求候选等于一。",
+      "scope_and_credit": "索引首问的 coprime 由固定上游第 46 行解释为全体最大公因数为一。双语冻结稿都把该含义写明。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "四阶条件专门成为两个互素正四阶强幂数的和仍为四阶强幂数。总和不会落入零的边界。",
+      "clause": "powerful-sum",
+      "conclusion": "同一阶数下同时要求各加数强幂以及和强幂。任一给定阶数的实例只确立该阶数的存在性。",
+      "definitions": "S.sum id 将每个集合元素本身加一次，正是中英文所说的加数之和。所用强幂谓词与逐元素条件一致。",
+      "dependencies": "有限集求和以及本地定义的强幂谓词已足够。固定上游第 54 行也将求和后强幂性作为单独合取项。",
+      "hypotheses": "基数和逐项正性保证总和为正，因此局部谓词用于总和时也处于印本定义使用的正整数域。",
+      "nonvacuity": "正项有限和确实生成一个正整数。即使各项强幂，和仍需核验，对整个见证有实质约束。",
+      "quantifiers": "对选定集合的总和检验每个整除它的素数，指数取外层选定的同一个阶数。",
+      "scope_and_credit": "和的强幂性取自印本第 33 页以及索引首问。Cambie 的五阶例与六阶起的构造给出了这个结论的部分范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "素因子不存在时条件自动成立，故一为强幂数。对大于一的整数，出现一个指数低于阶数的素因子就会失败。",
+      "clause": "prime-power-definition",
+      "conclusion": "每个确实出现的素因子都达到同一个指数下界。没有整除该数的素数不产生任何要求。",
+      "definitions": "对正整数的素因数分解，素数的阶数次幂整除等价于其指数至少为该阶数。两种语言用同一整除式表述。",
+      "dependencies": "Mathlib 的 Nat.Prime、幂和整除足以写出素因数判据。与固定上游 r.Full 在正整数上的解释一致。",
+      "hypotheses": "素性与整除均为前件。数学定义的正整数域由加数正性和总和正性保证。",
+      "nonvacuity": "例如在四阶，十六满足此条件而八违反二的四次幂整除要求，定义实际区分可接受的整数。",
+      "quantifiers": "固定阶数及待检整数后，对每个自然数素数候选量化。只有素性与整除两项前件成立，才要求相应素数幂整除。",
+      "scope_and_credit": "直接核对印本第 31 页图像，原句的指数界符号为大于或等于。双语稿中的整除式忠实表达该下界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限集只能包含一个一。在四阶即使设想两个重复的一，总和二也无法通过四阶的强幂性检查。",
+      "clause": "unit",
+      "conclusion": "一对每个合格阶数均为强幂数，有资格作为集合中的一个加数，还须由整个集合满足其余条件。",
+      "definitions": "一的素因数分解为空。英中文的特别说明都由每个素因数满足条件的同一个定义推出。",
+      "dependencies": "从 Mathlib 通用的素数和整除含义直接推出，冻结目标没有为单位元引入额外假设。",
+      "hypotheses": "一满足正整数域约束。素数大于一，因此不可能整除一，整除前件对每个素数都为假。",
+      "nonvacuity": "一通过的是局部强幂判据。全局见证要求至少两个互异元素，单位元没有使存在问自动成立。",
+      "quantifiers": "将局部谓词的输入取为一以后，仍遍历每个自然数素数候选，并检查它是否整除一。",
+      "scope_and_credit": "这是印本素因子定义推出的边界事实，双语稿把隐含边界写明以便读者区分一与零。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4087846eba01f22b43ea7636ac080bd6061c4709ef4c6444043a0df866316795",
+  "repository": "lean4human/L4H-20261214-024914-FDA8-CoprimePowerfulSumsExistForEveryOrder",
+  "reviewer_operation": "site-review-mSBXBHR_vTMQd3YpgnnBgNE1DxNN2BujmL4Oijg6ht0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核读了 Paul Erdős 的 1976 年印本第 31 页和第 33 页、Erdős Problems 第 939 条的固定快照，以及 Formal Conjectures 提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的第 41 至 62 行。印本写道 “More generally it is probably true that the sum of r - 2 r-powerful numbers is never (or at most finitely often) r-powerful.” 该句表达负向预期，并未重述下界、互素及重复规则。现代索引首问写道 “If $r\\geq 4$ then can the sum of $r-2$ coprime $r$-powerful numbers ever be itself $r$-powerful?” 固定 Lean 主声明将首问解释为每个合格阶数分别存在见证，并明示有限集互异约定。冻结稿明确引用这个表述且把约定写入双语文本。五阶实例推翻按共同原始条件理解的全称无解预期。六阶起的无限族推翻全称有限性。纳入两者后，逐阶存在性的剩余阶数是四。固定主声明仍含 sorry，所核原件未给出四阶的正例或普遍排除。版本 3 的管理登记为开放问题，三条引文分别记录原问、现行问法及上游命题，角色均与本题的证据覆盖相符。",
+  "source_digest": "c01db992231fa22c73d7b7a0a44653e03e9cd8992864b8766b7b211b76b735e8",
+  "target_id": "proposition"
+}

@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "efb2643bb57f6e3925e72bb825cb42e763973042b22b535d11014f99990215ff",
-      "source": {
-        "revision": "c9bfab50d06b71e876928788153c7ef8d6572eff",
-        "path": "README.md",
-        "sha256": "c01db992231fa22c73d7b7a0a44653e03e9cd8992864b8766b7b211b76b735e8",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 33, the generalization in the paragraph beginning “Again on flimsy probabilistic grounds”, as phrased in the first question of Erdős Problems entry 939.",
-        "prior_credit": "Paul Erdős posed the original problem. The Formal Conjectures authors supplied the finite-set formulation of the existence question as stated in Erdős Problems entry 939."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $r\\ge 4$, does there exist a set of exactly $r-2$ distinct positive $r$-powerful integers whose greatest common divisor is $1$ and whose sum is also $r$-powerful?",
@@ -35,7 +23,43 @@
           "title": "互素强幂数和的存在性（Erdős 第 939 题）",
           "value": "形式化明确了加数的数量、正性、全体的最大公因数，以及逐个阶数的存在要求。证明需确立每个阶数都有实例，否证需确立至少一个阶数没有实例。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "四阶恰需两个加数，五阶恰需三个。零被逐元素正性排除，一的强幂性由空素因子集推出。允许重复也不会为四阶增加解，因为重复的互素对只能是一加一，而二非四阶强幂。",
+        "correspondence": {
+          "conclusion": "每个合格阶数存在一个满足全部条件的有限集，其和仍是该阶强幂数。否证需确立某个合格阶数的全部候选均失败。",
+          "correspondence": "将固定主声明集合非空展开为存在有限集，再展开强幂谓词与共同整除条件，便得到冻结目标的外层量词和四项合取。两种语言的题面给出相同的自然语言条件。",
+          "definitions": "印本第 31 页指定正整数的所有素因子指数至少为给定阶数。双语题面与 Lean 局部谓词均使用素数幂整除的等价表示。",
+          "hypotheses": "阶数至少为四。见证为恰好阶数减二个互异正整数，逐项强幂且全体最大公因数为一。互异采用固定 Formal Conjectures 第 50 至 55 行的集合约定。",
+          "reviewer": "site-review-mSBXBHR_vTMQd3YpgnnBgNE1DxNN2BujmL4Oijg6ht0",
+          "scope": "准入对象是索引首问的逐阶存在性。印本对每阶无解的推测由任一阶的实例否证。有限性、三阶无穷多三元组及相邻的 Euler 幂和问题保有各自的范围。",
+          "source_statement": "Paul Erdős 的 1976 年印本第 33 页给出四阶及一般阶数的无解或至多有限预期。Erdős Problems 第 939 条将同一段拆成带阶数下界的存在性问、有限性问和三阶问。本题在题面来源说明中明确采用索引首问。"
+        },
+        "dependencies": "冻结目标只导入 Mathlib，并展开所用强幂性和全体公因数条件。固定上游源码用作命题对照。本次查验覆盖冻结字节、文本对应和双语公式，本地未执行 Lean 或 Lake，题仓正式 CI 与本站回执负责后续验收。",
+        "domains": "整数阶数加下界四与 Lean 自然数加同一下界等价。有限集元素是正自然数，素数候选和公因数候选为自然数，集合和为正。",
+        "evidence": {
+          "audit_sha256": "c2d390ab6d4ebed25d68672d43285a16d2d87ac43f0539d17422c22766bdb7b3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4087846eba01f22b43ea7636ac080bd6061c4709ef4c6444043a0df866316795"
+        },
+        "nonvacuity": "至少两个正加数消除了空集、零填充和单元素的平凡见证。Cambie 的五阶例展示了可满足的一阶，四阶的有无解仍决定当前全称目标。",
+        "preparer": "site-publication-c9bfab50d06b71e876928788153c7ef8d6572eff",
+        "reviewer": "site-review-mSBXBHR_vTMQd3YpgnnBgNE1DxNN2BujmL4Oijg6ht0",
+        "source_sha256": "c01db992231fa22c73d7b7a0a44653e03e9cd8992864b8766b7b211b76b735e8",
+        "target_digest": "efb2643bb57f6e3925e72bb825cb42e763973042b22b535d11014f99990215ff"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 33, the generalization in the paragraph beginning “Again on flimsy probabilistic grounds”, as phrased in the first question of Erdős Problems entry 939.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the original problem. The Formal Conjectures authors supplied the finite-set formulation of the existence question as stated in Erdős Problems entry 939.",
+        "revision": "c9bfab50d06b71e876928788153c7ef8d6572eff",
+        "sha256": "c01db992231fa22c73d7b7a0a44653e03e9cd8992864b8766b7b211b76b735e8"
+      },
+      "state": "ready",
+      "target_digest": "efb2643bb57f6e3925e72bb825cb42e763973042b22b535d11014f99990215ff"
     }
   }
 }
